@@ -1,0 +1,68 @@
+/*
+ * Our colours, taken from the institute's logo: red #C32146 and gold #F0BB45.
+ *
+ * Bootstrap keeps its colours in CSS variables (names starting with --bs-).
+ * Instead of writing new classes, we give those variables new values, so the
+ * classes we already use (bg-primary, btn-primary, text-bg-warning, ...) change colour.
+ * This file is loaded AFTER Bootstrap in the layout, so our values win.
+ */
+
+:root {
+    /* "primary" is red: the navbar (bg-primary) and links. */
+    --bs-primary: #c32146;
+    --bs-primary-rgb: 195, 33, 70;
+    --bs-link-color: #c32146;
+    --bs-link-color-rgb: 195, 33, 70;
+    --bs-link-hover-color: #9c1a38;
+    --bs-link-hover-color-rgb: 156, 26, 56;
+
+    /* "warning" is gold: the club badges (text-bg-warning). */
+    --bs-warning: #f0bb45;
+    --bs-warning-rgb: 240, 187, 69;
+}
+
+/* Buttons set their colours on the button class itself, so they need their own lines. */
+.btn-primary {
+    --bs-btn-bg: #c32146;
+    --bs-btn-border-color: #c32146;
+    --bs-btn-hover-bg: #9c1a38;
+    --bs-btn-hover-border-color: #9c1a38;
+    --bs-btn-active-bg: #8a1731;
+    --bs-btn-active-border-color: #8a1731;
+    --bs-btn-disabled-bg: #c32146;
+    --bs-btn-disabled-border-color: #c32146;
+    --bs-btn-focus-shadow-rgb: 195, 33, 70;
+}
+
+/* The current page number in the pagination links. */
+.pagination {
+    --bs-pagination-active-bg: #c32146;
+    --bs-pagination-active-border-color: #c32146;
+    --bs-pagination-focus-box-shadow: 0 0 0 0.25rem rgba(195, 33, 70, 0.25);
+}
+
+/* The glow around a form field while you type in it, and ticked checkboxes. */
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+    border-color: #e190a2;
+    box-shadow: 0 0 0 0.25rem rgba(195, 33, 70, 0.25);
+}
+
+.form-check-input:checked {
+    background-color: #c32146;
+    border-color: #c32146;
+}
+
+/* The site name in the navbar, in gold, like the logo's ring. */
+.navbar-brand,
+.navbar-brand:hover,
+.navbar-brand:focus {
+    color: #f0bb45;
+}
+
+/* Bootstrap's navbar links are pale white, which is hard to read on red. Make them brighter. */
+.navbar-dark {
+    --bs-navbar-color: rgba(255, 255, 255, 0.9);
+    --bs-navbar-hover-color: #ffffff;
+}
