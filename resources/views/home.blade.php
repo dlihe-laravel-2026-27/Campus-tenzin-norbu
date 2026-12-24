@@ -13,6 +13,7 @@
         <div class="container">
             <a class="navbar-brand" href="{{ route('home') }}">Campus Events</a>
             <a class="text-white" href="{{ route('about') }}">About</a>
+            <a class="text-white" href="{{ route('contact') }}">Contact</a>
         </div>
     </nav>
 
