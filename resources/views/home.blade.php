@@ -16,6 +16,7 @@
                 <a class="text-white" href="{{ route('home') }}">home</a>
                 <a class="text-white" href="{{ route('about') }}">About</a>
                 <a class="text-white" href="{{ route('contact') }}">Contact</a>
+            </div>
         </div>
     </nav>
 

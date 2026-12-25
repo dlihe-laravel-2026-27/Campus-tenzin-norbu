@@ -12,10 +12,11 @@
     <nav class="navbar navbar-dark bg-primary">
         <div class="container">
             <a class="navbar-brand" href="{{ route('home') }}">Campus Events</a>
-            <div class="d-flex gap-3">
+            <div class="d-flex gap-3"> #this div is added to create a flex container with a gap between the links
                 <a class="text-white" href="{{ route('home') }}">home</a>
                 <a class="text-white" href="{{ route('about') }}">About</a>
                 <a class="text-white" href="{{ route('contact') }}">Contact</a>
+            </div>
         </div>
     </nav>
 
