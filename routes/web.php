@@ -15,3 +15,4 @@ Route::get('/events', [EventController::class, 'index'])->name('events');
 // '/' => http:://127.0.0.1:8002
 
     
+Route::resource('events', App\Http\Controllers\EventController::class);

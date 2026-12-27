@@ -2,8 +2,6 @@
 
 namespace Database\Factories;
 
-use App\Models\Event;
-use Illuminate\View\View;
 use App\Models\club;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Databse\Eloquent\Relationships\HasMany;
