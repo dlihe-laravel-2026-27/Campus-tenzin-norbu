@@ -42,4 +42,31 @@ class EventController extends Controller
 
         return redirect()->route('events.index');  // redirect to index page
     }
+
+    public function edit(Event $event): View
+    {
+        return view('events.edit', [
+            'event' => $event,
+            'clubs' => Club::orderBy('name')->get(),
+        ]);
+    }
+
+    public function update(EventRequest $request, Event $event): RedirectResponse
+    {
+        $event->update($request->validated());
+
+        return redirect()
+            ->route('events.show', $event)
+            ->with('success', 'Event updated successfully.');
+    }
+
+    public function destroy(Event $event): RedirectResponse
+    {
+        $event->delete();
+
+        return redirect()
+            ->route('events.index')
+            ->with('success', 'Event deleted successfully.');
+        
+    }
 }

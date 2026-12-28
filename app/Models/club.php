@@ -14,7 +14,8 @@ class Club extends Model
     protected $fillable =[
         'name',
         'slug',
-        'description'
+        'description',
+        'capacity'
     ];
 
     public function events(): HasMany

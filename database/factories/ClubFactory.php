@@ -23,6 +23,7 @@ class ClubFactory extends Factory
             'name' => Str::title($name),
             'slug' => Str::slug($name),
             'description' => fake()->sentence(12),
+            'capacity' => fake()->numberBetween(5, 15),
         ];
     }
 }
