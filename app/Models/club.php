@@ -15,12 +15,17 @@ class Club extends Model
         'name',
         'slug',
         'description',
-        'capacity'
+        
     ];
 
     public function events(): HasMany
     {
         return $this->hasmany(Event::class);
+    }
+
+    public function getRouteKeyName(): string
+    {
+        return 'slug';
     }
 }
 

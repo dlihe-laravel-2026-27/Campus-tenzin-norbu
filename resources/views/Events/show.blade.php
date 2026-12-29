@@ -9,6 +9,39 @@
             <p class="mb-1"><strong>Where:</strong> {{ $event->venue }}</p>
             <p><strong>Places:</strong> {{ $event->capacity ?? 'Unlimited' }}</p>
             <p class="card-text">{{ $event->description }}</p>
+            <p>
+            <strong>Registered:</strong>
+            @if($event->capacity)
+                {{ $event->attendees_count }} / {{ $event->capacity }}
+            @else
+                {{ $event->attendees_count }} / (No limit)  
+            @endif
+        </p>
+            <h2 class="h5 mt-4">Who is coming</h2>
+            <ul>
+                @forelse ($event->attendees as $attendee)
+                    <li>{{ $attendee->name }}</li>
+                @empty
+                    <li class="text-muted">No one has registered for this event yet.</li>
+                @endforelse
+            </ul>
+
+            @if ($isRegistered)
+    <form action="{{ route('registrations.destroy', $event) }}" method="POST">
+        @csrf
+        @method('DELETE')
+        <button type="submit" class="btn btn-danger">Unregister</button>
+    </form>
+
+@elseif ($event->isFull())
+    <button class="btn btn-secondary" disabled>Event Full</button>
+
+@else
+    <form action="{{ route('registrations.store', $event) }}" method="POST">
+        @csrf
+        <button type="submit" class="btn btn-success">Register</button>
+    </form>
+@endif
         </div>
     </div>
 

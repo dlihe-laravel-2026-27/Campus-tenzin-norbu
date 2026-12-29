@@ -14,7 +14,7 @@ class EventController extends Controller
 {
     public function index(): View
     {
-        $events = Event::with('club')->orderBy('starts_at')->paginate(9);
+        $events = Event::with('club')->withcount('attendees')->orderBy('starts_at')->paginate(9);
 
         return view('events.index', ['events' => $events]);
     }
@@ -22,7 +22,12 @@ class EventController extends Controller
     // show , try to show sinle data. (blade file and controller method show, Route Model Binding)
     public function show(Event $event): View
     {
-        return view('events.show', ['event' => $event]);
+        $event->load('attendees');
+        return view('events.show', [
+            'event' => $event,
+            'isRegistered' => $event->attendees()->where('user_id', $this->currentStudent()->id)->exists(),
+        ]);
+
     } 
 
     public function create(): View

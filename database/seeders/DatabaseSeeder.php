@@ -24,6 +24,11 @@ class DatabaseSeeder extends Seeder
             'email' => 'organizer@example.com',
         ]);
 
+        User::factory()->create([
+            'name' => 'Alice Attendee',
+            'email' => 'alice@example.com',
+        ]);
+
         $clubs = collect([
             Club::create(['name' => 'Robotics Club', 'slug' => 'robotics-club', 'description' => 'Build and program robots.']),
             Club::create(['name' => 'Music Club', 'slug' => 'music-club', 'description' => 'Jam sessions, concerts and open mics.']),

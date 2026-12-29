@@ -20,6 +20,14 @@
                         <p class="card-text mb-1"><strong>When:</strong> {{ $event->starts_at->format('D j M Y, g:i A') }}</p>
                         <p class="card-text mb-1"><strong>Where:</strong> {{ $event->venue }}</p>
                         <p class="card-text"><strong>Places:</strong> {{ $event->capacity ?? 'Unlimited' }}</p>
+                        <p>
+                            <strong>Registered:</strong>
+                            @if($event->capacity)
+                                {{ $event->attendees_count }} / {{ $event->capacity }}
+                            @else
+                                {{ $event->attendees_count }} / (No limit)
+                            @endif
+                        </p>
                     </div>
                 </div>
             </div>

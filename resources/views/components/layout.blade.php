@@ -38,13 +38,19 @@
                         <a class="nav-link {{ request()->routeIs('contact') ? 'active' : '' }}" href="{{ route('contact') }}">Contact</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('events.index') ? 'active' : '' }}"
+                        <a class="nav-link {{ request()->routeIs('events.*') ? 'active' : '' }}"
                         href="{{ route('events.index') }}">
                         Events
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('clubs.index') ? 'active' : '' }}"
+                        <a class="nav-link {{ request()->routeIs('registrations.index') ? 'active' : '' }}"
+                        href="{{ route('registrations.index', ['event' => 1]) }}">
+                        My Events
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('clubs.*') ? 'active' : '' }}"
                         href="{{ route('clubs.index') }}">
                         Clubs
                         </a>
